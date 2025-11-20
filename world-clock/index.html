@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/814/814513.png" alt="Globe">
+                <span id="siteTitle">World Clock</span>
+            </div>
+            <div class="auth-buttons" id="authButtons">
+                <button class="theme-toggle" id="themeToggle">Dark Mode</button>
+                <button class="btn btn-user" id="userLoginBtn">User Login</button>
+                <button class="btn btn-admin" id="adminLoginBtn">Admin Login</button>
+            </div>
+            <div class="user-profile hidden" id="userProfile">
+                <span id="welcomeUser"></span>
+                <button class="btn btn-logout" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <h1 class="section-title" id="mainTitle">Global Time Zones</h1>
+            <p class="section-subtitle" id="mainSubtitle">Track time across 33+ countries worldwide</p>
+
+            <div class="clock-grid" id="clockGrid"></div>
+
+            <!-- User Message -->
+            <div id="userMessage" class="user-message hidden"></div>
+
+            <!-- Admin Panel (Hidden by default) -->
+            <div class="admin-panel hidden" id="adminPanel">
+                <h2 class="admin-title">Admin Dashboard</h2>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="cities">Cities</button>
+                    <button class="tab-btn" data-tab="users">Online Users</button>
+                    <button class="tab-btn" data-tab="broadcast">Broadcast</button>
+                    <button class="tab-btn" data-tab="settings">Settings</button>
+                </div>
+
+                <!-- Cities Tab -->
+                <div class="tab-content" id="citiesTab">
+                    <form class="admin-form" id="addCityForm">
+                        <div class="form-group"><label>City</label><input type="text" id="cityName" placeholder="e.g., Dubai" required></div>
+                        <div class="form-group"><label>Country</label><input type="text" id="countryName" placeholder="e.g., UAE" required></div>
+                        <div class="form-group"><label>Code</label><input type="text" id="countryCode" placeholder="AE" maxlength="2" required></div>
+                        <div class="form-group"><label>Timezone</label><select id="timezone" required></select></div>
+                        <button type="submit" class="btn btn-add">Add City</button>
+                    </form>
+                    <ul class="city-list" id="cityList"></ul>
+                </div>
+
+                <!-- Users Tab -->
+                <div class="tab-content hidden" id="usersTab">
+                    <h3>Online Users (<span id="onlineCount">0</span>)</h3>
+                    <ul class="user-list" id="userList"></ul>
+                </div>
+
+                <!-- Broadcast Tab -->
+                <div class="tab-content hidden" id="broadcastTab">
+                    <h3>Broadcast Message</h3>
+                    <textarea id="broadcastMsg" placeholder="Type message..."></textarea>
+                    <button class="btn btn-add" id="sendBroadcast">Send to All</button>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content hidden" id="settingsTab">
+                    <h3>Site Settings</h3>
+                    <div class="form-group"><label>Site Title</label><input type="text" id="setSiteTitle" value="World Clock"></div>
+                    <div class="form-group"><label>Main Title</label><input type="text" id="setMainTitle" value="Global Time Zones"></div>
+                    <div class="form-group"><label>Subtitle</label><input type="text" id="setMainSubtitle" value="Track time across 33+ countries worldwide"></div>
+                    <button class="btn btn-add" id="saveSettings">Save</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Login Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <span class="close" data-modal="userModal">x</span>
+            <h2>User Login</h2>
+            <form id="userLoginForm">
+                <input type="text" placeholder="Username" id="userUsername" required>
+                <input type="password" placeholder="Password" id="userPassword" required>
+                <button type="submit" class="btn btn-admin">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <span class="close" data-modal="adminModal">x</span>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <input type="text" placeholder="Admin ID" id="adminId" required>
+                <input type="password" placeholder="Password" id="adminPassword" required>
+                <button type="submit" class="btn btn-admin">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
